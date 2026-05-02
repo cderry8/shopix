@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070b;
+  --foreground: #e7e7ea;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.12);
+  --muted: rgba(255, 255, 255, 0.62);
+  --accent: #7c3aed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #05070b;
+    --foreground: #e7e7ea;
+  }
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.35);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(124, 58, 237, 0.28), transparent 58%),
+    radial-gradient(900px 600px at 90% 0%, rgba(56, 189, 248, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 40% 110%, rgba(16, 185, 129, 0.12), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
