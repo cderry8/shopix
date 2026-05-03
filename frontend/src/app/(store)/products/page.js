@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -19,7 +19,7 @@ function toNumber(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-export default function ProductsPage() {
+function ProductsPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -279,5 +279,35 @@ export default function ProductsPage() {
         </Link>
       </div>
     </Container>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense
+      fallback={
+        <Container className="py-12 sm:py-16">
+          <div className="flex flex-col gap-3">
+            <div className="text-xs uppercase tracking-[0.22em] text-zinc-400">Products</div>
+            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Shop the collection</h1>
+            <p className="max-w-2xl text-sm text-zinc-400">Loading our catalog...</p>
+          </div>
+          <Card className="mt-8 p-5">
+            <div className="grid gap-4 md:grid-cols-3">
+              {Array.from({ length: 3 }).map((_, i) => (
+                <div key={i} className="h-10 animate-pulse rounded-xl bg-zinc-800" />
+              ))}
+            </div>
+          </Card>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 9 }).map((_, index) => (
+              <ProductCardShimmer key={index} />
+            ))}
+          </div>
+        </Container>
+      }
+    >
+      <ProductsPageInner />
+    </Suspense>
   );
 }
