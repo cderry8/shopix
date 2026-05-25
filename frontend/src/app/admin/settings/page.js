@@ -1,7 +1,5 @@
 "use client";
 
-import React from "react";
-
 import { AdminShell } from "@/components/admin/admin-shell";
 import { Card } from "@/components/ui/card";
 
@@ -12,52 +10,47 @@ export default function AdminSettingsPage() {
         <Card className="p-6">
           <div className="text-sm font-semibold">Server (where your API runs)</div>
           <p className="mt-2 text-sm text-zinc-400">
-            These values are set on your hosting provider, not inside the app. They keep the database, payments, and
-            supplier connection working.
+            These values are set on your hosting provider, not inside the app. They keep the database, supplier
+            connection, auth, and emails working.
           </p>
           <ul className="mt-4 list-inside list-disc space-y-2 text-sm text-zinc-400">
             <li>
-              <code className="text-zinc-200">MONGODB_URI</code> — your product and order database
+              <code className="text-zinc-200">API_BASE_URL</code> -{" "}
+              <code className="text-zinc-200">https://shopix-3gvj.onrender.com/shopix</code>
             </li>
             <li>
-              <code className="text-zinc-200">JWT_SECRET</code> — secures customer and admin sign-in
+              <code className="text-zinc-200">CLIENT_ORIGIN</code> -{" "}
+              <code className="text-zinc-200">https://shopix-delta.vercel.app</code>
             </li>
             <li>
-              <code className="text-zinc-200">ADMIN_REGISTER_SECRET</code> — optional; send as{" "}
-              <code className="text-zinc-200">adminRegisterSecret</code> when signing up the first admin account
+              <code className="text-zinc-200">MONGODB_URI</code>,{" "}
+              <code className="text-zinc-200">JWT_SECRET</code>, and{" "}
+              <code className="text-zinc-200">SESSION_SECRET</code> stay private on Render.
             </li>
             <li>
-              <code className="text-zinc-200">TVCMALL_EMAIL</code> / <code className="text-zinc-200">TVCMALL_PASSWORD</code>{" "}
-              — supplier account used to push orders and refresh tracking
+              <code className="text-zinc-200">TVCMALL_EMAIL</code> /{" "}
+              <code className="text-zinc-200">TVCMALL_PASSWORD</code> stay backend-only for supplier lookup and orders.
             </li>
             <li>
-              <code className="text-zinc-200">STRIPE_SECRET_KEY</code> / <code className="text-zinc-200">STRIPE_WEBHOOK_SECRET</code>{" "}
-              — card payments; leave unset only for testing without real charges
+              <code className="text-zinc-200">PAYMENTS_ENABLED=false</code> while online payments are still being built.
             </li>
             <li>
-              <code className="text-zinc-200">SMTP_HOST</code> / <code className="text-zinc-200">SMTP_URL</code>,{" "}
-              <code className="text-zinc-200">SMTP_FROM</code>, <code className="text-zinc-200">STORE_PUBLIC_URL</code>,{" "}
-              <code className="text-zinc-200">SUPPORT_EMAIL</code> — order confirmation emails after payment
+              Add <code className="text-zinc-200">STRIPE_SECRET_KEY</code> and{" "}
+              <code className="text-zinc-200">STRIPE_WEBHOOK_SECRET</code> only when Stripe checkout is ready.
             </li>
           </ul>
         </Card>
         <Card className="p-6">
           <div className="text-sm font-semibold">Storefront (this website)</div>
-          <p className="mt-2 text-sm text-zinc-400">
-            Point these at your live API so customers see real products and can pay.
-          </p>
+          <p className="mt-2 text-sm text-zinc-400">These values are set on Vercel.</p>
           <ul className="mt-4 list-inside list-disc space-y-2 text-sm text-zinc-400">
             <li>
-              <code className="text-zinc-200">NEXT_PUBLIC_API_URL</code> — your API base, e.g.{" "}
-              <code className="text-zinc-200">https://api.yourdomain.com/shopix</code>
+              <code className="text-zinc-200">NEXT_PUBLIC_API_URL</code> -{" "}
+              <code className="text-zinc-200">https://shopix-3gvj.onrender.com/shopix</code>
             </li>
             <li>
-              <code className="text-zinc-200">NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> — shows the card form at checkout
-              after “Continue to payment”
-            </li>
-            <li>
-              <code className="text-zinc-200">TVCMALL_EMAIL</code> / <code className="text-zinc-200">TVCMALL_PASSWORD</code>{" "}
-              — only needed here if you use the Next.js <code className="text-zinc-200">/api/tvcmall</code> route
+              Leave <code className="text-zinc-200">NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY</code> blank while payments are
+              still being built.
             </li>
           </ul>
         </Card>

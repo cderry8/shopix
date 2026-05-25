@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -47,6 +47,7 @@ export default function CheckoutPage() {
     shipping: 0,
     total: 0,
   });
+  const paymentsReady = Boolean(stripePromise);
 
   useEffect(() => {
     const subtotal = cart.subtotal;
@@ -119,9 +120,21 @@ export default function CheckoutPage() {
         throw new Error(data.message || "Could not create order");
       }
 
-      const { clientSecret: secret, orderNumber: num } = data.data;
+      const { clientSecret: secret, orderNumber: num, paymentUnavailable } = data.data;
 
-      if (secret && stripePromise) {
+      if (paymentUnavailable || !secret || !paymentsReady) {
+        localStorage.setItem(
+          "shopix:payment-session",
+          JSON.stringify({
+            orderNumber: num,
+            paymentUnavailable: true,
+            message: data.message || "Online payments are still being set up. No payment has been taken.",
+            createdAt: Date.now(),
+          }),
+        );
+        cart.clear();
+        router.push(`/payment?order=${encodeURIComponent(num)}&status=unavailable`);
+      } else {
         localStorage.setItem(
           "shopix:payment-session",
           JSON.stringify({
@@ -131,9 +144,6 @@ export default function CheckoutPage() {
           }),
         );
         router.push(`/payment?order=${encodeURIComponent(num)}`);
-      } else {
-        cart.clear();
-        router.push(`/order-confirmation?order=${encodeURIComponent(num)}`);
       }
     } catch (e) {
       setSubmitError(e.message || "Something went wrong");
@@ -147,8 +157,12 @@ export default function CheckoutPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="text-xs uppercase tracking-[0.22em] text-zinc-400">Checkout</div>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Secure checkout</h1>
-          <p className="mt-2 max-w-xl text-sm text-zinc-400">Prices in USD. You’ll get a confirmation email with your purchase code.</p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Checkout</h1>
+          <p className="mt-2 max-w-xl text-sm text-zinc-400">
+            {paymentsReady
+              ? "Prices in USD. You will get a confirmation email with your purchase code."
+              : "Prices in USD. Online payments are still being set up, so no card will be charged yet."}
+          </p>
         </div>
         <Link href="/cart">
           <Button variant="secondary">Back to cart</Button>
@@ -157,7 +171,6 @@ export default function CheckoutPage() {
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_380px]">
         <Card className="border-white/10 bg-white/3 p-6 shadow-xl shadow-black/20 backdrop-blur-sm">
-          <>
               <div className="text-lg font-semibold">Customer information</div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <Field label="First name">
@@ -204,7 +217,11 @@ export default function CheckoutPage() {
 
               <div className="mt-8 rounded-3xl border border-violet-500/20 bg-linear-to-br from-violet-500/10 to-cyan-500/5 p-5">
                 <div className="text-sm font-semibold">Payment</div>
-                <p className="mt-2 text-sm text-zinc-400">Card details are processed securely on the next step.</p>
+                <p className="mt-2 text-sm text-zinc-400">
+                  {paymentsReady
+                    ? "Card details are processed securely on the next step."
+                    : "Online payments are still being set up. You can submit order details, but no card will be charged yet."}
+                </p>
               </div>
 
               <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm text-zinc-300">
@@ -231,7 +248,7 @@ export default function CheckoutPage() {
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Button className="w-full sm:w-auto" size="lg" onClick={createOrder} disabled={placing}>
-                  {placing ? "Creating order…" : "Continue to payment"}
+                  {placing ? "Creating order..." : paymentsReady ? "Continue to payment" : "Submit order details"}
                 </Button>
                 <Link href="/products" className="w-full sm:w-auto">
                   <Button className="w-full" size="lg" variant="secondary">
@@ -239,7 +256,6 @@ export default function CheckoutPage() {
                   </Button>
                 </Link>
               </div>
-          </>
         </Card>
 
         <Card className="sticky top-24 h-fit border-white/10 bg-white/4 p-6 shadow-lg shadow-violet-900/10 backdrop-blur-md">

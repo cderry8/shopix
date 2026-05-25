@@ -11,9 +11,10 @@ router.get('/google/callback',
   (req, res) => {
     // Generate JWT token
     const token = generateToken(req.user._id);
+    const clientOrigin = (process.env.CLIENT_ORIGIN || 'https://shopix-delta.vercel.app').replace(/\/$/, '');
     
     // Redirect to frontend with token
-    res.redirect(`${process.env.CLIENT_ORIGIN}/auth/callback?token=${token}&user=${encodeURIComponent(JSON.stringify({
+    res.redirect(`${clientOrigin}/auth/callback?token=${token}&user=${encodeURIComponent(JSON.stringify({
       _id: req.user._id,
       fullname: req.user.fullname,
       email: req.user.email,

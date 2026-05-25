@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
@@ -24,8 +23,8 @@ export default function FaqPage() {
       a: "Use the Order Tracking page with your order number and email.",
     },
     {
-      q: "Is payment safe?",
-      a: "Yes. Card payments are processed securely and encrypted during checkout.",
+      q: "Can I pay online right now?",
+      a: "Online card payments are still being set up. Checkout can record your order details, but no card details are collected and no payment is taken yet.",
     },
   ];
 
@@ -36,7 +35,7 @@ export default function FaqPage() {
           <div className="text-xs uppercase tracking-[0.22em] text-zinc-400">FAQ</div>
           <h1 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight">Answers, clearly</h1>
           <p className="mt-2 text-sm text-zinc-400 max-w-2xl">
-            Shipping, returns, tracking, and payment—kept transparent.
+            Shipping, returns, tracking, and payment setup kept transparent.
           </p>
         </div>
         <Link href="/contact">

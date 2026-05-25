@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { apiUrl } from '@/lib/api';
 import { getToken } from '@/lib/auth';
 
 // Async thunks for wishlist operations
@@ -11,7 +12,7 @@ export const addToWishlist = createAsyncThunk(
         return rejectWithValue('Authentication required');
       }
 
-      const response = await fetch(`http://localhost:4000/shopix/wishlist`, {
+      const response = await fetch(apiUrl('/wishlist'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -42,7 +43,7 @@ export const removeFromWishlist = createAsyncThunk(
         return rejectWithValue('Authentication required');
       }
 
-      const response = await fetch(`http://localhost:4000/shopix/wishlist/${productId}`, {
+      const response = await fetch(apiUrl(`/wishlist/${productId}`), {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -71,7 +72,7 @@ export const fetchWishlist = createAsyncThunk(
         return rejectWithValue('Authentication required');
       }
 
-      const response = await fetch(`http://localhost:4000/shopix/wishlist`, {
+      const response = await fetch(apiUrl('/wishlist'), {
         headers: {
           'Authorization': `Bearer ${token}`
         }
@@ -99,7 +100,7 @@ export const checkWishlistStatus = createAsyncThunk(
         return rejectWithValue('Authentication required');
       }
 
-      const response = await fetch(`http://localhost:4000/shopix/wishlist/check/${productId}`, {
+      const response = await fetch(apiUrl(`/wishlist/check/${productId}`), {
         headers: {
           'Authorization': `Bearer ${token}`
         }

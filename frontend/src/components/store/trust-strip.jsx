@@ -1,9 +1,8 @@
-import React from "react";
 import { Container } from "@/components/layout/container";
 import Link from "next/link";
 
 const items = [
-  { title: "Secure checkout", text: "Payments are processed safely. We never store your full card on our servers." },
+  { title: "Payment setup", text: "Online card payments are still being set up. We do not collect card details yet." },
   { title: "Tracked delivery", text: "Follow your package from our warehouse partners to your door." },
   { title: "Clear policies", text: "Shipping, returns, and privacy explained in plain language — with full legal pages when you need them." },
   { title: "Human support", text: "Questions? Reach out through our contact page and we’ll help sort it out." },

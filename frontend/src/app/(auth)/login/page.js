@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import api from "@/app/api/axios";
 import { useAuth } from "@/contexts/auth-context";
+import { getApiBase } from "@/lib/api";
 
 import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui/card";
@@ -35,7 +36,7 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = `${process.env.NEXT_PUBLIC_API_URL}/auth/google`;
+    window.location.href = `${getApiBase()}/auth/google`;
   };
 
   const handleSubmit = async (e) => {

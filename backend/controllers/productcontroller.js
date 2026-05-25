@@ -1,4 +1,5 @@
 const Product = require("../models/productmodel.js");
+const { getProductDetailNewVersion, getProductDetail } = require("../services/tvcmall");
 
 const createProduct = async (req, res) => {
   try {
@@ -352,6 +353,36 @@ const deleteProduct = async (req, res) => {
   }
 };
 
+const lookupTvcmallProduct = async (req, res) => {
+  try {
+    const itemNo = String(req.query.itemNo || "").trim();
+
+    if (!itemNo) {
+      return res.status(400).json({
+        success: false,
+        message: "itemNo is required",
+      });
+    }
+
+    const [detail, legacyDetail] = await Promise.all([
+      getProductDetailNewVersion(itemNo),
+      getProductDetail(itemNo),
+    ]);
+
+    return res.json({
+      success: true,
+      detail,
+      priceList: legacyDetail?.Detail?.PriceList || [],
+    });
+  } catch (error) {
+    console.error("lookupTvcmallProduct:", error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Failed to fetch TVCMall product",
+    });
+  }
+};
+
 module.exports = {
   createProduct,
   getStoreProducts,
@@ -359,4 +390,5 @@ module.exports = {
   getProductById,
   updateProduct,
   deleteProduct,
+  lookupTvcmallProduct,
 };

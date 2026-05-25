@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Elements, PaymentElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ function InnerPay({ orderNumber }) {
       <PaymentElement />
       {error ? <div className="text-sm text-red-400">{error}</div> : null}
       <Button type="submit" className="w-full" size="lg" disabled={!stripe || busy}>
-        {busy ? "Processing…" : "Pay securely"}
+        {busy ? "Processing..." : "Pay securely"}
       </Button>
     </form>
   );

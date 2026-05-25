@@ -6,10 +6,12 @@ const {
   getAllProductsAdmin,
   updateProduct,
   deleteProduct,
+  lookupTvcmallProduct,
 } = require("../controllers/productcontroller");
 
 router.use(protect, requireAdmin);
 
+router.get("/tvcmall/detail", lookupTvcmallProduct);
 router.get("/", getAllProductsAdmin);
 router.post("/", createProduct);
 router.patch("/:id", updateProduct);

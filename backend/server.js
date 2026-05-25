@@ -1,15 +1,15 @@
 const express = require("express");
 const session = require("express-session");
-const passport = require("./config/passport");
-const app = express();
 const dotenv = require("dotenv");
 const cors = require("cors");
 const helmet = require("helmet");
 
+dotenv.config();
+
+const passport = require("./config/passport");
+const app = express();
 const db = require("./config/db");
 const { handleStripeWebhook } = require("./controllers/stripewebhook");
-
-dotenv.config();
 
 db();
 
@@ -21,15 +21,45 @@ const orderRoutes = require("./routes/orderroute");
 const googleAuthRoutes = require("./routes/googleAuth");
 
 const port = process.env.PORT || 4000;
+const defaultClientOrigin = "https://shopix-delta.vercel.app";
+const allowedOrigins = new Set(
+  [
+    defaultClientOrigin,
+    process.env.CLIENT_ORIGIN,
+    process.env.STORE_PUBLIC_URL,
+    ...(process.env.CORS_ORIGINS || "").split(","),
+  ]
+    .map((origin) => origin && origin.trim().replace(/\/$/, ""))
+    .filter(Boolean),
+);
+const sessionSecret =
+  process.env.SESSION_SECRET ||
+  (process.env.NODE_ENV === "production" ? null : "dev-session-secret");
 
-app.use(cors());
+if (!sessionSecret) {
+  throw new Error("SESSION_SECRET must be set in production");
+}
+
+app.set("trust proxy", 1);
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin.replace(/\/$/, ""))) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked origin: ${origin}`));
+  },
+  credentials: true,
+}));
 app.use(helmet());
 
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'fallback-secret',
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: process.env.NODE_ENV === 'production' }
+  cookie: {
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+  },
 }));
 
 app.use(passport.initialize());
@@ -66,5 +96,5 @@ app.use("/shopix/orders", orderRoutes);
 // clearDatabase();
 
 app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-})
+  console.log(`Server running on port ${port}`);
+});

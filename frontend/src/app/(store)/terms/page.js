@@ -50,8 +50,9 @@ export default function TermsOfServicePage() {
       <section className="mt-8 space-y-3 text-sm leading-relaxed text-zinc-300">
         <h2 className="text-lg font-semibold text-white">4. Payment</h2>
         <p>
-          You authorize us and our payment partners to charge your selected payment method for the order total,
-          including shipping. If payment fails, we may not ship the order.
+          Online card payments are still being set up. If checkout records your order before payment is live, the order
+          remains pending payment and no card is charged. Once payment is enabled, you authorize us and our payment
+          partners to charge your selected payment method for the order total, including shipping.
         </p>
       </section>
 

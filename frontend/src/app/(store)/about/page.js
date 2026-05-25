@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
@@ -30,7 +29,7 @@ export default function AboutPage() {
               <SectionHeading
                 eyebrow="About"
                 title="A premium store built like a tech brand"
-                desc="Shopix is a curated store for tech and fitness gear with honest listings, secure checkout, and tracking you can trust."
+                desc="Shopix is a curated store for tech and fitness gear with honest listings, clear payment status, and tracking you can trust."
               />
               <div className="text-sm text-zinc-300 leading-relaxed">
                 We believe ecommerce should feel like a product experience, not a loud marketplace. That

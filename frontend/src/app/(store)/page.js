@@ -1,4 +1,3 @@
-import React from "react";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/container";
@@ -48,7 +47,7 @@ export default function StoreHomePage() {
               <MotionReveal delay={0.14}>
                 <p className="text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
                   Browse chargers, smart fitness accessories, and recovery tools we stand behind. See what’s on sale on
-                  our Deals page, check out securely, and track your order anytime.
+                  our Deals page, submit order details, and track your order anytime.
                 </p>
               </MotionReveal>
 
@@ -174,7 +173,7 @@ export default function StoreHomePage() {
           <SectionHeading
             eyebrow="Why Shopix"
             title="Why shoppers choose us"
-            desc="We focus on clear information, secure payment, and support if something isn’t right."
+            desc="We focus on clear information, transparent payment setup, and support if something is not right."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             <Card>

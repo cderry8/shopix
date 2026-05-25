@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { getApiBase, getAuthHeaders } from "@/lib/api";
 
 const IMAGE_PREFIX = "https://img.tvc-mall.com";
@@ -212,7 +212,9 @@ export function TVCMallLookupModal({ onClose }) {
     setMode("preview");
 
     try {
-      const res  = await fetch(`/api/tvcmall?action=detail&itemNo=${encodeURIComponent(trimmed)}`);
+      const res  = await fetch(`${getApiBase()}/admin/products/tvcmall/detail?itemNo=${encodeURIComponent(trimmed)}`, {
+        headers: getAuthHeaders(),
+      });
       const data = await res.json();
       if (data.success && data.detail) {
         setProduct(data.detail);

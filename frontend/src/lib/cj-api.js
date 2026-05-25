@@ -59,8 +59,8 @@ export async function getCJAccessToken() {
     return tokenCache.accessToken;
   }
 
-  const email = "derrickcyubahiroo@gmail.com";
-  const apiKey = "CJ5211939@api@a324c2e269344359a36ebcc6f6853599";
+  const email = process.env.CJ_EMAIL;
+  const apiKey = process.env.CJ_API_KEY;
 
   if (!email || !apiKey) {
     throw new Error("CJ credentials missing");

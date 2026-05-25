@@ -165,9 +165,9 @@ const createOrder = async (req, res) => {
       user: userId && mongoose.Types.ObjectId.isValid(userId) ? userId : undefined,
     });
 
-    const hasStripe = Boolean(process.env.STRIPE_SECRET_KEY);
+    const paymentsEnabled = process.env.PAYMENTS_ENABLED === "true" && Boolean(process.env.STRIPE_SECRET_KEY);
 
-    if (hasStripe) {
+    if (paymentsEnabled) {
       const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
       const pi = await stripe.paymentIntents.create({
         amount: Math.round(total * 100),
@@ -193,20 +193,18 @@ const createOrder = async (req, res) => {
       });
     }
 
-    order.paymentStatus = "paid";
-    order.fulfillmentStatus = "processing";
     await order.save();
-
-    pushOrderToTvcmall(order).catch(() => {});
-    sendOrderPaidConfirmation(order._id).catch(() => {});
 
     return res.status(201).json({
       success: true,
+      message: "Online payments are still being set up. No payment has been taken.",
       data: {
         orderId: order._id,
         orderNumber: order.orderNumber,
         clientSecret: null,
         amount: total,
+        paymentUnavailable: true,
+        paymentStatus: order.paymentStatus,
       },
     });
   } catch (error) {

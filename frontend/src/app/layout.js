@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata = {
   title: "Shopix — tech & fitness, shipped to you",
   description:
-    "Shop curated tech and fitness gear with secure checkout, clear pricing, and order tracking.",
+    "Shop curated tech and fitness gear with clear pricing, payment setup status, and order tracking.",
 };
 
 export default function RootLayout({ children }) {
